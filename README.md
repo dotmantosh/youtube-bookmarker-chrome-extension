@@ -95,7 +95,7 @@ User clicks delete → Bookmark removed from storage
 ## Project Structure
 
 ```
-youtube-bookmarker-finished-code/
+youtube-bookmarker-chrome-extension/
 ├── manifest.json           # Chrome extension configuration
 ├── background.js           # Service worker for tab monitoring
 ├── contentScript.js        # Content script for YouTube pages
@@ -159,19 +159,6 @@ The extension uses Chrome's message passing API for communication:
   { type: "DELETE", value: 123.456 }
   ```
 
-### Browser Compatibility
-
-- **Chrome**: Version 88+ (supports Manifest V3)
-- **Edge**: Version 88+ (Chromium-based)
-- Other Chromium-based browsers may also work
-
-## Limitations
-
-- Bookmarks are only stored for the current Google account (Chrome sync)
-- Extension only works on official YouTube video pages (youtube.com/watch)
-- Bookmarks are stored per video ID (video URL parameter `v`)
-- Requires active internet connection for sync storage
-
 ## Future Enhancement Ideas
 
 - ✅ Custom bookmark labels/notes
@@ -181,71 +168,3 @@ The extension uses Chrome's message passing API for communication:
 - ✅ Keyboard shortcuts
 - ✅ Search functionality for bookmarks
 - ✅ Dark mode support
-
-## Troubleshooting
-
-### Bookmarks not showing up
-
-- Ensure you're on an actual YouTube video page (youtube.com/watch?v=...)
-- Check that the extension has storage permissions
-- Try refreshing the YouTube page
-
-### Bookmark button not visible on YouTube
-
-- Reload the YouTube page
-- Check that the extension is enabled in chrome://extensions/
-- Ensure you're using a compatible Chrome version
-
-### Bookmarks not syncing across devices
-
-- Verify you're signed into Chrome with the same Google account
-- Check that Chrome sync is enabled in Settings → Sync and Google services
-- Wait a few moments for sync to complete
-
-## Development
-
-### File Descriptions
-
-**background.js**
-
-- Monitors when tabs are updated
-- Detects YouTube video pages and sends a NEW message to content script
-- Runs as a service worker (background)
-
-**contentScript.js**
-
-- Runs on every YouTube page
-- Creates and injects the bookmark button into the player controls
-- Handles all bookmark operations (create, play, delete)
-- Manages storage communication
-
-**popup.js**
-
-- Handles all popup UI interactions
-- Queries the active tab and retrieves bookmarks from storage
-- Creates bookmark elements dynamically
-- Manages play and delete event handlers
-
-**utils.js**
-
-- Contains reusable utility functions
-- `getActiveTabURL()`: Gets the current active tab information
-
-### Modifying the Extension
-
-1. Make changes to the source files
-2. Go to `chrome://extensions/`
-3. Click the **reload icon** on the extension card
-4. Test the changes
-
-## License
-
-This project is provided as-is for educational and personal use.
-
-## Support
-
-If you encounter issues or have suggestions for improvement, please check the troubleshooting section above or refer to the Chrome extension documentation at https://developer.chrome.com/docs/extensions/
-
----
-
-**Made with ❤️ for better YouTube viewing experience**
